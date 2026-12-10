@@ -1,6 +1,7 @@
 package com.mani.bankingapplication.entity;
 
 import com.mani.bankingapplication.enums.AuditActions;
+import com.mani.bankingapplication.enums.AuditEntityType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,8 +31,9 @@ public class AuditLog {
     @Column(name = "action",nullable = false)
     private AuditActions action;
 
-    @Column(name = "entity_type",nullable = false)
-    private String entityType;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "entity_type", nullable = false)
+    private AuditEntityType entityType;
 
     @Column(name = "entity_id",nullable = false)
     private UUID entityId;
