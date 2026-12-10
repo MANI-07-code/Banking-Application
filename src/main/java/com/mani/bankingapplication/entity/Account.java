@@ -38,7 +38,4 @@ public class Account {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status;
-
-
-
 }
